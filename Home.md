@@ -1,6 +1,6 @@
 # Random notes
 
-## (02.04.2018) - I found the blink command 
+## (05.04.2018) - I found the blink command 
 
 or **_How I bricked a Flower Care (Mi Flora)_**
 
