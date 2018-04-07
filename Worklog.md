@@ -11,10 +11,10 @@ I wanted to figure out how to let a Mi Flora device blink. In the [Flower Care A
 
 Adafruits [Bluefruit LE Sniffer](https://www.adafruit.com/product/2269) to the rescue (nope, I don't get paid for the product placement)!\
 This was actually the first time I used this puppy and it took some time to set everything up and it was not the most elegant solution, but it worked.  And I have to admit, it is a pretty nice way to investigate what your or your neighbors BLE devices actually spit out the whole time.\
-*Anyways, back to the case...*\
-As you might already know, you have to write the magic bytes `0xA01F` to the characteristic `00001a0000001000800000805f9b34fb` in order to read data from the characteristic `00001a0100001000800000805f9b34fb`. If you don't know what I'm talking about, maybe you should check [The Basics](https://github.com/ChrisScheffler/miflora/wiki/The-Basics).
+*Anyway, back to the case...*\
+As you might already know, you have to write the magic bytes `0xa01f` to the characteristic `00001a0000001000800000805f9b34fb` in order to read data from the characteristic `00001a0100001000800000805f9b34fb`. If you don't know what I'm talking about, maybe you should check [The Basics](https://github.com/ChrisScheffler/miflora/wiki/The-Basics).
 
-I turns out, writing another pair of magic bytes (`0xFDFF`) to the same char lets the device blink 5 times. 
+I turns out, writing another pair of magic bytes (`0xfdff`) to the same char lets the device blink 5 times. 
 
 **YAY!**
 
@@ -26,7 +26,7 @@ Because this will bring the device in another mode and it will change its behavi
 
 1. it will advertise itself as **Dial Test** instead of **Flower Care**
 2. it won't automatically disconnect connections after 10 seconds
-3. the data char (`00001a01`) is always in realtime mode without writing `0xA01f` to the mode char `00001a00`
+3. the data char (`00001a01`) is always in realtime mode without writing `0xa01f` to the mode char `00001a00`
 4. its LED will light up permanently
 
 Especially the LED state worried me in terms of energy consumption. And besides I was angry at myself for breaking ~~yet another~~ a gadget by playing around.
