@@ -68,7 +68,7 @@ Besides the service UUID, an advertisement packet of the Flora Care devices also
 Value|Device
 -|-
 `0x0098`|Mi Flora Plant Monitor
-`0x015D`|Mi Flora Smart Flower Pot
+`0x015d`|Mi Flora Smart Flower Pot
 
 ## Read Data
 
@@ -84,10 +84,10 @@ Value|63|27|33|2e|31|2e|38
 
 Byte|Content|Value|Comment
 -|-|-|-
-0|battery level in %|`0x63` = 99%|byte in hex
+0|battery level in %|`0x63` = 99%|byte
 2-6|firmware version|3.1.8|ASCII text
 
-The second byte (`0x27`) seems to be a separator. In older firmware versions it always read `0x13`. Both are control characters in the ascii table.
+The second byte (`0x27`) seems to be a separator. In older firmware versions it always read `0x13`. Both are control characters in the ASCII table.
 
 ### Sensor Values
 
@@ -105,10 +105,10 @@ Value|c9|00|00|d2|41|01|00|38|19|06|02|3c|00|fb|34|9b
 
 Byte|Content|Value|Comment
 -|-|-|-
-0-1|temperature in 0.1°C|`0x00c9` = 201 (20.1°C)|16-bit little endian
-3-6|light in lux|`0x000141D2` = 82386 lux|32-bit little endian
-7|moisture in %|`0x38` = 56%|byte in hex
-8-9|conductivity in µS/cm|`0x0619` = 1561 µS/cm|16-bit little endian
+0-1|temperature in 0.1°C|`0x00c9` = 201 (20.1°C)|unsigned 16-bit int (little endian)
+3-6|light in lux|`0x000141d2` = 82386 lux|unsigned 32-bit int (little endian)
+7|moisture in %|`0x38` = 56%|byte
+8-9|conductivity in µS/cm|`0x0619` = 1561 µS/cm|unsigned 16-bit int (little endian)
 
 (the high lux value was being forced with a torch light in order to verify that the value is stored in 32-bit)
 
